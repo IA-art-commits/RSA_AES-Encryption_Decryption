@@ -1,0 +1,171 @@
+TLS Handshake Summary for $SITE:
+
+Client Hello:
+The browser (client) sends a message to the server containing supported TLS versions, cipher suites, and a random number used in key generation.
+
+1.ClientHello: Version & cipher suites:.  
+        Handshake Protocol: Client Hello           
+            Version: TLS 1.2 (0x0303)
+            Cipher Suites (14 suites)
+                Cipher Suite: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (0xc02b)
+                Cipher Suite: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (0xc02f)
+                Cipher Suite: TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 (0xcca9)
+                Cipher Suite: TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (0xcca8)
+                Cipher Suite: TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (0xc02c)
+                Cipher Suite: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (0xc030)
+                Cipher Suite: TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA (0xc00a)
+                Cipher Suite: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA (0xc009)
+                Cipher Suite: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (0xc013)
+                Cipher Suite: TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA (0xc014)
+                Cipher Suite: TLS_RSA_WITH_AES_128_GCM_SHA256 (0x009c)
+                Cipher Suite: TLS_RSA_WITH_AES_256_GCM_SHA384 (0x009d)
+                Cipher Suite: TLS_RSA_WITH_AES_128_CBC_SHA (0x002f)
+                Cipher Suite: TLS_RSA_WITH_AES_256_CBC_SHA (0x0035)
+            Compression Methods Length: 1
+            Compression Methods (1 method)
+            Extensions Length: 142
+            Extension: server_name (len=40) name=content-signature-2.cdn.mozilla.net
+                Type: server_name (0)
+                Length: 40
+                Server Name Indication extension
+                    Server Name list length: 38
+                    Server Name Type: host_name (0)
+                    Server Name length: 35
+                    Server Name: content-
+
+2. ServerHello: server selects version & cipher, sends its .certificate.
+
+Server Hello:
+The server responds by selecting the TLS version and cipher suite from the client’s list and sends its own random number.
+
+Transport Layer Security
+    TLSv1.2 Record Layer: Handshake Protocol: Server Hello
+        Content Type: Handshake (22)
+        Version: TLS 1.2 (0x0303)
+        Length: 76
+        Handshake Protocol: Server Hello
+            Handshake Type: Server Hello (2)
+            Length: 72
+            Version: TLS 1.2 (0x0303)
+            Cipher Suite: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (0xc02f)
+        
+- Certificate: server identity proven via CA-signed certificate.
+- Key exchange: session keys derived (e.g., ECDHE) for confidentiality & PFS.
+- ChangeCipherSpec/Finished: encrypted session begins.
+
+MITM protection:
+- Certificate validation ensures authenticity of server.
+- Ephemeral key exchange gives Perfect Forward Secrecy.
+- Integrity and encryption protect data confidentiality and authenticity.
+ encrypted.
+
+3. Certificate  - 
+
+The server sends its digital certificate, issued by a trusted Certificate Authority (CA). This certificate contains the server’s public key and domain identity information.
+
+Transport Layer Security
+    TLSv1.2 Record Layer: Handshake Protocol: Certificate
+        Content Type: Handshake (22)
+        Version: TLS 1.2 (0x0303)
+        Length: 2621
+        Handshake Protocol: Certificate
+            Handshake Type: Certificate (11)
+            Length: 2617
+            Certificates Length: 2614
+            Certificates (2614 bytes)
+                Certificate Length: 1318
+                Certificate [truncated]: 308205223082040aa0030201020212054108513e447c62f38b678e31f3c9a28e41300d06092a864886f70d01010b05003033310b300906035504061302555331163014060355040a130d4c6574277320456e6372797074310c300a06035504031303523132301e170d3235
+                    signedCertificate
+                        version: v3 (2)
+                        serialNumber: 0x054108513e447c62f38b678e31f3c9a28e41
+                        signature (sha256WithRSAEncryption)
+                            Algorithm Id: 1.2.840.113549.1.1.11 (sha256WithRSAEncryption)
+                        issuer: rdnSequence (0)
+                            rdnSequence: 3 items (id-at-commonName=R12,id-at-organizationName=Let's Encrypt,id-at-countryName=US)
+                        validity
+                            notBefore: utcTime (0)
+                            notAfter: utcTime (0)
+                        subject: rdnSequence (0)
+                            rdnSequence: 1 item (id-at-commonName=content-signature-2.cdn.mozilla.net)
+                        subjectPublicKeyInfo
+                            algorithm (rsaEncryption)
+                                Algorithm Id: 1.2.840.113549.1.1.1 (rsaEncryption)
+                            subjectPublicKey [truncated]: 3082010a028201010088ced4b73799fd8a6a9b62065c448a31fb7b9360fd48fbd8e59c26704171eb45f92541465bbbf0e0ee552e5d7600fe04f8a35f916e3a589aa32575ef77a8c0d628c0ed717070a110825bd52c59b03fd09ef544067835ca17d311e7e709c9bfb
+                                modulus: 0x0088ced4b73799fd8a6a9b62065c448a31fb7b9360fd48fbd8e59c26704171eb45f92541…
+                                publicExponent: 65537
+                        extensions: 10 items
+                    algorithmIdentifier (sha256WithRSAEncryption)
+                        Algorithm Id: 1.2.840.113549.1.1.11 (sha256WithRSAEncryption)
+                    Padding: 0
+                    encrypted [truncated]: 0df856d786d2c1aeb2e52182c785873e66119d8d1f6db2ad7fc59c807e2b09c69b84e6626a00fa02768c4dc764042b7b3a068fd0ab1b581339a7f731742ffeadc8f6f262e9cc71fd70c4b4c2a55a973415e795bb5a0f0f0176b6b804c6d9a31c12024b8584b4bd9549eb4e2f
+                Certificate Length: 1290
+                Certificate [truncated]: 30820506308202eea003020102021100c212324b70a9b49171dc40f7e285263c300d06092a864886f70d01010b0500304f310b300906035504061302555331293027060355040a1320496e7465726e65742053656375726974792052657365617263682047726f75703115
+                    signedCertificate
+                        version: v3 (2)
+                        serialNumber: 0x00c212324b70a9b49171dc40f7e285263c
+                        signature (sha256WithRSAEncryption)
+                            Algorithm Id: 1.2.840.113549.1.1.11 (sha256WithRSAEncryption)
+                        issuer: rdnSequence (0)
+                            rdnSequence: 3 items (id-at-commonName=ISRG Root X1,id-at-organizationName=Internet Security Research Group,id-at-countryName=US)
+                        validity
+                            notBefore: utcTime (0)
+                            notAfter: utcTime (0)
+                        subject: rdnSequence (0)
+                            rdnSequence: 3 items (id-at-commonName=R12,id-at-organizationName=Let's Encrypt,id-at-countryName=US)
+                                RDNSequence item: 1 item (id-at-countryName=US)
+                                RDNSequence item: 1 item (id-at-organizationName=Let's Encrypt)
+                                RDNSequence item: 1 item (id-at-commonName=R12)
+                        subjectPublicKeyInfo
+                            algorithm (rsaEncryption)
+                                Algorithm Id: 1.2.840.113549.1.1.1 (rsaEncryption)
+                            subjectPublicKey [truncated]: 3082010a0282010100da982874adbe94fe3be01ee2e54b75ab2c127feda703327e3697ece8318fa5138d0b992e1ecd01513d4ce5286e095531aaa5225d72f42d07c24d403cdf0123b97837f51a653234e686719d04ef84085bbd021a99eba601009a73906d8fa207a
+                                modulus: 0x00da982874adbe94fe3be01ee2e54b75ab2c127feda703327e3697ece8318fa5138d0b99…
+                                publicExponent: 65537
+                        extensions: 8 items
+                    algorithmIdentifier (sha256WithRSAEncryption)
+                        Algorithm Id: 1.2.840.113549.1.1.11 (sha256WithRSAEncryption)
+                    Padding: 0
+                    encrypted [truncated]: 8f75d009cf6a7648653292deb544c88576f415848c02bf76ebb3f1e2f96e84a85691e1924bf7e1ea0078488f7592e3e4467b1b602b20afa0ce14e5450d6ae05286a4f3da1414a9a95ff16d46f952501740e9e41e7de61558fea98bfceff59e63e066e2c3773b1f01872694ed
+
+
+Key Exchange and Session Key Generation:
+Using asymmetric encryption (RSA or ECDHE), both parties derive a shared session key. This key is then used for all subsequent symmetric encryption operations.
+
+Change Cipher Spec & Finished:
+Both client and server send messages indicating that future communication will be encrypted using the negotiated session key.
+
+
+2. MITM (Man-in-the-Middle) Protection Mechanisms
+
+TLS protects users against Man-in-the-Middle (MITM) attacks through a combination of authentication, encryption, and integrity verification:
+
+Certificate Authentication:
+The client verifies the server’s identity using its digital certificate. Only trusted Certificate Authorities (CAs) can issue valid certificates.
+If a fake certificate is presented, the browser warns the user and refuses the connection.
+
+Public Key Cryptography:
+TLS uses asymmetric encryption to protect the exchange of session keys. Even if an attacker intercepts traffic, they cannot decrypt it without the server’s private key.
+
+Message Integrity (HMAC):
+Each TLS message includes a hash-based message authentication code (HMAC), ensuring no data can be altered in transit without detection.
+
+Forward Secrecy (ECDHE):
+Ephemeral Diffie-Hellman key exchange ensures that even if a long-term private key is compromised, past communications remain secure.
+
+These combined mechanisms ensure that data cannot be intercepted, modified, or impersonated by an attacker, providing strong resistance to MITM attacks.
+
+3. TLS Application in Websites (HTTPS Security)
+
+TLS is the foundation of HTTPS (Hypertext Transfer Protocol Secure), which secures communication between a user’s browser and a web server. When visiting an HTTPS site, TLS provides the following key protections:
+
+Confidentiality:
+All data — such as passwords, payment information, and cookies — is encrypted using symmetric keys derived during the handshake. Attackers cannot read or understand the data even if they capture network packets.
+
+Integrity:
+TLS ensures that transmitted data is not modified or corrupted during transfer. Any unauthorized change will be detected by integrity checks.
+
+Authentication:
+The server’s certificate verifies that the user is communicating with the legitimate website, preventing impersonation and phishing attempts.
+
+Trust and User Confidence:
+Modern browsers display a padlock icon or “HTTPS” in the address bar when a site uses valid TLS. This visual indicator assures users that the connection is encrypted and verified.
